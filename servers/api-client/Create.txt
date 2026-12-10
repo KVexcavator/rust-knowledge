@@ -1,0 +1,5 @@
+cargo new api-client
+
+Зависимости:
+1) clap - фреймворк командной строки
+2) colored_json - раскраска json

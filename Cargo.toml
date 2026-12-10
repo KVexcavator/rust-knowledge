@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = [
+    "tokio/tokio-learn-redis",
+    "command-line/hello",
+    "command-line/echor",
+    "command-line/catr",
+    "cli/test_info",
+    "rust-blockchain",
+    "100/exercises/*/*",
+    "games/dungeoncrawl",
+    "games/20/*",
+    "games/30/*", 
+    "crawler", 
+    "patterns/01-intro/bad_calculator", "servers/api-server", "servers/api-client",
+]

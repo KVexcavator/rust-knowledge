@@ -1,0 +1,49 @@
+cargo new api-server
+
+Зависимости:
+1. axum - веб фреймворк
+2. chrono - библиотека дата\времени с функцией serde
+3. serde - библиотека сериализации\десираализации с функцией #[derive(...)]
+4. serde_json - JSON-сериализация\десираализация для крейта serde
+5. sqlx - асинхронный набор интрументов SQL для SQLite, MySQL, PostgreSQL
+6. tokio - асинхронная среда выполнения, используемая с axum и sqlx
+7. tower-http - предоставляет промежуточное програмное обеспечение HTTP для axum, в частности трасировку и CORS
+8. tracing - библиотека асинхронной трассировки
+9. tracing-subscriber - позволяет подписываться на трассировку данных в крейтахб исползующих трасировку
+
+Инструменты:
+sqlx-cli позволяет создавать бдб запускать миграции и удалять базы данных
+cargo install sqlx-cli
+sqlx --help
+
+Установка зависимостей
+cargo add axum
+cargo add chrono --features serde
+cargo add serde --features derive
+cargo add serde_json
+(устарело: cargo add sqlx --features runtime-tokio-rustls,sqlite,chrono,macros)
+cargo add sqlx --no-default-features --features runtime-tokio,sqlite,chrono,macros,migrate
+cargo add tokio --features macros,rt-multi-thread
+cargo add tower-http --features trace,cors 
+cargo add tracing
+cargo add tracing-subscriber --features env-filter
+cargo install sqlx-cli
+
+запуск миграций 
+должна быть папка migrations/
+с миграцией sql
+```bash
+sqlx migrate add todos
+```
+из каталога пакета api-server
+
+ручной тест api c httpie
+cаrgo run 
+в другом терминале
+http 127.0.0.1:3000/alive
+http 127.0.0.1:3000/ready
+http post 127.0.0.1:3000/v1/todos body='wash the dishes'
+http 127.0.0.1:3000/v1/todos/1
+http 127.0.0.1:3000/v1/todos
+http PUT 127.0.0.1:3000/v1/todos/1     body='wash the dishes' completed:=true
+http delete 127.0.0.1:3000/v1/todos/1
